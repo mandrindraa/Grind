@@ -8,7 +8,8 @@
     "scheme": "grind",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/icon.png",
+      "bundleIdentifier": "com.mandrindraa.Grind"
     },
     "android": {
       "adaptiveIcon": {
@@ -33,6 +34,22 @@
           "android": {
             "image": "./assets/images/splash-icon.png",
             "imageWidth": 76
+          }
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "abiFilters": ["arm64-v8a"],
+            "usePrecompiledHeaders": true,
+            "gradleArguments": [
+              "-Dorg.gradle.jvmargs=-Xmx2048m -XX:MaxMetaspaceSize=512m",
+              "-Pandroid.experimental.maxCpuCount=2",
+              "-Pkotlin.incremental=false",
+              "-Djava.io.tmpdir=/tmp",
+              "--no-daemon"
+            ]
           }
         }
       ]
